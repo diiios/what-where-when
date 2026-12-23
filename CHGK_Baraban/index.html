@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#122c29">
+  <title>Что? Где? Когда? — Барабан вопросов</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="questions.js" defer></script>
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="identity">
+      <span class="owl" aria-hidden="true"><i></i><i></i></span>
+      <span>Что? Где? Когда?</span>
+    </div>
+    <div class="time-setting">
+      <label for="round-seconds">Время на вопрос</label>
+      <div class="time-field">
+        <input id="round-seconds" type="number" min="1" max="3600" step="1" value="90" required>
+        <span aria-hidden="true">с</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="game">
+    <div class="heading">
+      <h1>Барабан вопросов</h1>
+      <p id="status" role="status">Выберите следующий вопрос</p>
+    </div>
+
+    <div class="table">
+      <div id="wheel-label" class="wheel" role="img" aria-label="Барабан вопросов">
+        <div class="rim" aria-hidden="true">
+          <canvas id="wheel" width="1000" height="1000"></canvas>
+        </div>
+        <span id="pointer" class="pointer" aria-hidden="true"></span>
+        <div class="hub" aria-hidden="true">
+          <canvas id="top-art" width="240" height="240"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button id="spin" class="primary" type="button"><span class="spin-icon" aria-hidden="true">↻</span><span id="spin-text">Крутить барабан</span></button>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <button id="reset" class="quiet" type="button" disabled>Сбросить игру</button>
+    <button id="settings" class="settings-button" type="button" aria-label="Настройки вопросов" title="Настройки вопросов">
+      <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4l.6 2.4 2 .8 2.1-1.3 2.8 2.8-1.3 2.1.8 2L23 11v4l-2.4.6-.8 2 1.3 2.1-2.8 2.8-2.1-1.3-2 .8L14 24h-4l-.6-2.4-2-.8-2.1 1.3-2.8-2.8 1.3-2.1-.8-2L1 15v-4l2.4-.6.8-2L2.9 6.3l2.8-2.8 2.1 1.3 2-.8z" transform="translate(1 0) scale(.92)"/><circle cx="12" cy="12" r="3.1"/></svg>
+    </button>
+  </footer>
+
+  <dialog id="question-dialog" aria-labelledby="question-number">
+    <div class="question-card">
+      <div class="question-header">
+        <h2 id="question-number" class="question-number"></h2>
+        <div class="clock" aria-label="Время на размышление">
+          <span id="timer" role="timer" aria-live="off">01:30</span>
+          <span id="timer-caption">ожидает запуска</span>
+        </div>
+      </div>
+      <div id="timer-track" class="timer-track" aria-hidden="true"><span id="timer-fill"></span></div>
+      <div class="question-content">
+        <h3 id="special-heading" class="special-heading" hidden></h3>
+        <p id="question-body" class="question-body"></p>
+      </div>
+      <p id="timer-announcement" class="sr-only" role="status"></p>
+      <div class="question-actions">
+        <button id="start" class="primary" type="button">Начать</button>
+        <button id="gong-retry" class="secondary" type="button" hidden>Воспроизвести гонг</button>
+        <button id="keep" class="secondary" type="button">Вернуть в барабан</button>
+        <button id="accept" class="secondary" type="button">Вопрос сыгран</button>
+      </div>
+    </div>
+  </dialog>
+  <dialog id="settings-dialog" aria-labelledby="settings-title">
+    <form id="settings-form" class="settings-form">
+      <div class="settings-header">
+        <div>
+          <h2 id="settings-title">Вопросы и ответы</h2>
+          <p>Окно ведущего. Не открывайте его при демонстрации экрана участникам.</p>
+        </div>
+        <button id="settings-close" class="settings-button" type="button" aria-label="Закрыть настройки">×</button>
+      </div>
+      <div id="settings-list" class="settings-list"></div>
+      <div class="settings-actions">
+        <button id="settings-cancel" class="secondary" type="button">Отмена</button>
+        <button class="primary" type="submit">Сохранить</button>
+      </div>
+    </form>
+  </dialog>
+  <audio id="gong" src="chgk2_gong.mp3" preload="auto" hidden></audio>
+</body>
+</html>
