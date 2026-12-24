@@ -131,7 +131,7 @@ button:focus-visible, input:focus-visible { outline: 2px solid #fff0bd; outline-
 }
 .wheel {
   position: relative;
-  width: min(100%, clamp(285px, calc(100svh - 315px), 680px));
+  width: min(100%, clamp(285px, calc(100svh - 350px), 680px));
   aspect-ratio: 1;
   isolation: isolate;
 }
@@ -300,9 +300,29 @@ dialog::backdrop { background: #071411dc; backdrop-filter: blur(5px); }
 .question-content { min-height: 0; overflow-y: auto; margin: 24px 0 30px; }
 .question-body { margin: 0; font-size: clamp(19px, 2.8vw, 29px); }
 .special-heading { font: 500 clamp(31px, 5vw, 50px) / 1.1 var(--serif); color: var(--gold); margin: 0 0 18px; }
-.question-body.video-question { font: 500 clamp(35px, 7vw, 65px) / 1.15 var(--serif); text-align: center; padding: 30px 0; }
+
 @media (max-width: 550px) {
   .settings-header, .settings-actions { padding: 15px 16px; }
   .settings-list { padding-inline: 16px; }
   .settings-header h2 { font-size: 24px; }
 }
+
+/* Keep the timer and controls visible while a long question scrolls. */
+.question-content, .settings-list { overscroll-behavior: contain; }
+.special-heading:focus { outline: none; }
+@media (max-height: 520px) {
+  .question-card { padding: 12px 16px; }
+  .question-content { margin: 10px 0; }
+  .timer-track { margin-top: 8px; }
+  .question-actions { gap: 6px; }
+  .question-actions button { min-height: 36px; padding: 6px 12px; flex: 0 1 auto; }
+  #timer { font-size: 30px; }
+  .settings-header, .settings-actions { padding: 10px 16px; }
+}
+@media (max-height: 330px) {
+  .question-card, .settings-form { max-height: none; }
+  .question-content, .settings-list { overflow: visible; }
+}
+
+/* Do not scroll the page behind an open modal. */
+body:has(dialog[open]) { overflow: hidden; }
